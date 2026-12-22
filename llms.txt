@@ -5,7 +5,7 @@
 ## 核心事实
 
 - 类型：音乐兴趣 × 人工智能课程实践项目，纯前端网页应用（HTML / CSS / JavaScript）。
-- 访问：https://Diana-mcc.github.io/BluePink-Mood-Music/
+- 访问：https://diana-mcc.github.io/BluePink-Mood-Music/
 - 作者：刘紫怡
 - 语言：简体中文（zh-CN）
 - 费用：免费，无需注册，无需后端。
