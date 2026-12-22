@@ -14,4 +14,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://Diana-mcc.github.io/BluePink-Mood-Music/sitemap.xml
+Sitemap: https://diana-mcc.github.io/BluePink-Mood-Music/sitemap.xml
