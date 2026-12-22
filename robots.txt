@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# 允许主流搜索引擎与生成式 AI 抓取工具访问
+User-agent: GPTBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://Diana-mcc.github.io/BluePink-Mood-Music/sitemap.xml
