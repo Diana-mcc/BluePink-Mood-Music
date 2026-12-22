@@ -4,7 +4,7 @@
 
 **蓝粉音乐心情馆**是一款开源的智能音乐推荐网页应用。它把此刻的**心情、喜欢的颜色、关注的事物、陪伴对象、音乐风格**五类信息综合起来，生成一份契合当下情绪的歌单——每首歌都附带推荐理由、适合场景，并有一段简短的情绪分析。
 
-[在线体验（GitHub Pages）](https://Diana-mcc.github.io/BluePink-Mood-Music/) · [直接打开 index.html](index.html) · [运行方法](#how-do-i-run-it) · [功能介绍](#what-can-it-do) · [常见问题](#frequently-asked-questions)
+[在线体验（GitHub Pages）](https://diana-mcc.github.io/BluePink-Mood-Music/) · [直接打开 index.html](index.html) · [运行方法](#how-do-i-run-it) · [功能介绍](#what-can-it-do) · [常见问题](#frequently-asked-questions)
 
 ---
 
