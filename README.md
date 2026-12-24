@@ -2,7 +2,7 @@
 
 **BluePink Mood Music Hall is an open-source, browser-based smart music recommender.** Tell it how you feel, what colors you love, what's on your mind, who you're with, and what music style you like — it turns those fragments into a gentle playlist with a short mood analysis, recommendation reasons, and the right scenes to listen in.
 
-**蓝粉音乐心情馆**是一款开源的智能音乐推荐网页应用。它把此刻的**心情、喜欢的颜色、关注的事物、陪伴对象、音乐风格**五类信息综合起来，生成一份契合当下情绪的歌单——每首歌都附带推荐理由、适合场景，并有一段简短的情绪分析。
+**蓝粉音乐心情馆**是一款开源的智能音乐推荐网页应用。它把此刻的**心情、喜欢的颜色、关注的事物、陪伴对象、音乐风格与歌曲语种**综合起来，生成一份契合当下情绪的歌单——每首歌都附带推荐理由、适合场景，并有一段简短的情绪分析。内置 68 首覆盖中文 / 英文 / 韩文 / 日文的多语种曲库与 12 种主流曲风，提供 8 套浅色系主题、15 种粒子特效与可开关的氛围配乐。
 
 [在线体验（GitHub Pages）](https://diana-mcc.github.io/BluePink-Mood-Music/) · [直接打开 index.html](index.html) · [运行方法](#how-do-i-run-it) · [功能介绍](#what-can-it-do) · [常见问题](#frequently-asked-questions)
 
@@ -11,7 +11,7 @@
 ## How do I get a playlist that matches my mood?
 
 1. Open the app in your browser (or double-click `index.html` — no setup needed, no internet required).
-2. Pick your current **mood** — this is the only required field. Add a color, a music style, and if you like, a thing you're thinking about and who you're with.
+2. Pick your current **mood** — this is the only required field. Add a color, a music style, a song language (Chinese / English / Korean / Japanese), and if you like, a thing you're thinking about and who you're with.
 3. Click **开始推荐** (Start recommending). The app shows a spinning-record loading animation, then returns four songs in card form.
 4. Each card shows the title, artist, style, why it was chosen, and when to listen. Switch the animation scene by hovering/clicking a card, save songs you love, or click **重新推荐** for another round.
 
@@ -21,9 +21,9 @@ Everything runs locally in the browser. There is no account, no backend, and no 
 
 ## What can it do?
 
-### Turn five small inputs into a playlist
+### Turn six small inputs into a playlist
 
-Five inputs are combined, not judged one by one: **mood**, **color**, **focus**, **companion**, and **music style**. Mood carries the strongest weight, music style next, then focus, companion, and color. The result is at least three songs (the current build returns four), each with a recommendation reason and a suitable scene. Even a minimal input is filled up from the built-in song library, so you never land on an empty page.
+Six inputs are combined, not judged one by one: **mood**, **color**, **focus**, **companion**, **music style**, and **song language**. Mood carries the strongest weight, then music style, language, focus, companion, and color. The built-in library holds 68 songs across Chinese, English, Korean, Japanese, and instrumental tracks, spanning 12 major genres (Pop, Folk, Instrumental, R&B, Rock, Jazz, Electronic, Classical, Hip-Hop, Chinese-style, City Pop, Blues). The result is at least three songs (the current build returns four), each with a recommendation reason and a suitable scene. Even a minimal input is filled up from the library, so you never land on an empty page.
 
 ### Read the mood behind your choices
 
@@ -35,7 +35,7 @@ Click **收藏这首歌** on any card and the song lands in **我的收藏**. Th
 
 ### Switch the atmosphere
 
-Nine particle scenes ride along with the songs: **飘花 / 飘雨 / 飘雪 / 小动物 / 植物 / 气泡 / 星光 / 流萤 / 音符**. Hovering or clicking a result card switches the global scene to that song's theme. Three color schemes — **樱湖 / 湖光 / 晨雾** — recolor the background glow, buttons, tags, and cards. On desktop the app is a five-column landscape workspace; on phones it folds into a single scrolling column.
+Fifteen vivid particle scenes ride along with the songs: **飘花 / 飘雨 / 飘雪 / 小动物 / 植物 / 气泡 / 星光 / 流萤 / 音符 / 爱心 / 落叶 / 云朵 / 彩带 / 流星 / 蝴蝶**, with colors that follow the active theme. Hovering or clicking a result card switches the global scene to that song's theme. Eight light color schemes — **樱湖 / 薄荷 / 蜜桃 / 香芋 / 天云 / 柠檬 / 薰衣草 / 奶咖** — recolor the background glow, buttons, tags, particles, and cards. Turn on the **氛围配乐** button in the header for a gentle, procedurally synthesized ambient loop (built with the Web Audio API — no audio file, no copyright risk); its key changes with the color theme and the volume is adjustable. On desktop the app is a five-column landscape workspace; on phones it folds into a single scrolling column.
 
 ### Respect your device and your motion settings
 
@@ -117,16 +117,17 @@ const AIAdapter = {
       "id": "ai-001",
       "title": "歌名",
       "artist": "歌手",
-      "styles": ["轻音乐"],
-      "theme": "rain",
-      "reason": "推荐理由",
+          "lang": "中文",
+          "styles": ["轻音乐"],
+          "theme": "rain",
+          "reason": "推荐理由",
       "scene": "适合场景"
     }
   ]
 }
 ```
 
-`theme` accepts `flower`, `rain`, `snow`, `animal`, `plant`, `bubble`, `star`, `firefly`, or `note`; unknown values fall back to `flower`. If your backend uses different field names, adjust only `AIAdapter.normalizeSong()`.
+`theme` accepts `flower`, `rain`, `snow`, `animal`, `plant`, `bubble`, `star`, `firefly`, `note`, `heart`, `leaf`, `cloud`, `confetti`, `meteor`, or `butterfly`; `lang` accepts `中文`, `英文`, `韩文`, `日文`, or `纯音乐`. Unknown values fall back to `flower` / `中文`. If your backend uses different field names, adjust only `AIAdapter.normalizeSong()`.
 
 **Security note:** never put a model API key in front-end code. Keep the key on your backend, call the model there, and return the JSON above. If the API fails or returns fewer than three songs, the front-end rule engine takes over automatically.
 
@@ -145,13 +146,13 @@ This project is built to be discoverable by both search engines and generative A
 ## Frequently asked questions
 
 **Does the app play the full songs?**
-No. Out of copyright consideration, it only shows song information and offers a hint to search on legitimate music platforms. No full audio is streamed or embedded.
+No. Out of copyright consideration, it only shows song information and offers a hint to search on legitimate music platforms. No full audio is streamed or embedded. The optional **氛围配乐** (ambient music) is a gentle melody synthesized in real time with the Web Audio API — it is original generated tone, not any copyrighted song, and starts only after you click the play button.
 
 **Do I need to set up an account or a backend?**
 No. The default build is pure front-end and works offline from a local file.
 
 **What happens without a real AI model?**
-A front-end rule engine matches tags against a built-in song library, scores all songs across the five inputs, and sorts the results. The AI hook is preserved and takes over when configured.
+A front-end rule engine matches tags against a built-in 68-song library across six inputs (including language), scores all songs, and sorts the results. The AI hook is preserved and takes over when configured.
 
 **Where are my saved songs stored?**
 In your browser's `localStorage`. They survive a refresh but are not synced across devices or after clearing browser data.
@@ -166,8 +167,8 @@ The visual identity uses light cherry-blossom pink and light lake blue — soft,
 ```text
 BluePink-Mood-Music/
 ├── index.html    # Page structure, SEO/AEO/GEO metadata, JSON-LD, FAQ
-├── styles.css    # Design tokens, landscape layout, organic shapes, 9 particle scenes
-├── app.js        # State, rule engine, AI hook, rendering, favorites, effects
+├── styles.css    # Design tokens, 8 light palettes, landscape layout, organic shapes, 15 particle scenes
+├── app.js        # State, 68-song multilingual library, rule engine, AI hook, Web Audio ambient music, rendering, favorites, effects
 ├── README.md     # This file
 ├── sitemap.xml   # SEO sitemap
 ├── robots.txt    # Crawler policy (search engines + AI bots)
