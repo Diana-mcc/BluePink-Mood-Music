@@ -6,8 +6,8 @@
 
   <!-- ========== SEO 模块：基础元信息（标题 / 描述 / 关键词 / 作者 / 抓取策略） ========== -->
   <title>蓝粉音乐心情馆 · 把今天的心情调成一首歌</title>
-  <meta name="description" content="蓝粉音乐心情馆是一款面向年轻音乐爱好者的智能网页应用。输入此刻的心情、喜欢的颜色、关注的事物、陪伴对象与音乐风格，AI 音乐小助手综合全部信息，为你推荐至少 3 首契合当下情绪的歌曲，附赠情绪分析、推荐理由与适合场景。浅樱花粉与浅湖水蓝配色，支持电脑横屏与手机浏览。" data-page-node-id="QV9lw8jfs1Z70a8DWCRJyp" />
-  <meta name="keywords" content="音乐推荐,心情歌单,AI音乐,智能推荐,情绪音乐,歌单生成,蓝粉音乐心情馆,音乐兴趣,人工智能课程实践,心情匹配歌曲" />
+  <meta name="description" content="蓝粉音乐心情馆是一款面向年轻音乐爱好者的智能网页应用。输入此刻的心情、喜欢的颜色、关注的事物、陪伴对象、音乐风格与语种，AI 音乐小助手综合全部信息，为你推荐至少 3 首契合当下情绪的歌曲，附赠情绪分析、推荐理由与适合场景。提供 8 套浅色系配色、15 种可切换粒子特效与轻柔氛围配乐，支持电脑横屏与手机浏览。" data-page-node-id="QV9lw8jfs1Z70a8DWCRJyp" />
+  <meta name="keywords" content="音乐推荐,心情歌单,AI音乐,智能推荐,情绪音乐,歌单生成,蓝粉音乐心情馆,音乐兴趣,人工智能课程实践,心情匹配歌曲,多语种歌曲,英文歌,韩文歌,日文歌,氛围配乐,浅色系主题" />
   <meta name="author" content="刘紫怡" />
   <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
   <meta name="theme-color" content="#f7e6ee" />
@@ -41,7 +41,7 @@
         "name": "蓝粉音乐心情馆",
         "alternateName": "BluePink Mood Music Hall",
         "url": "https://diana-mcc.github.io/BluePink-Mood-Music/",
-        "description": "根据心情、色彩、关注事物、陪伴对象和音乐风格，智能推荐契合当下情绪的歌曲，并给出情绪分析与适合场景。",
+        "description": "根据心情、色彩、关注事物、陪伴对象、音乐风格和歌曲语种，智能推荐契合当下情绪的歌曲，并给出情绪分析与适合场景。内置中英韩日多语种曲库、8 套浅色系主题、15 种粒子特效与程序化氛围配乐。",
         "applicationCategory": "EntertainmentApplication",
         "operatingSystem": "Any (Web Browser)",
         "browserRequirements": "需要支持 JavaScript 的现代浏览器",
@@ -49,11 +49,14 @@
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
         "featureList": [
-          "五维心情信息输入",
+          "六维心情信息输入（含歌曲语种）",
+          "68 首中英韩日多语种歌曲库与 12 种曲风",
           "AI 智能歌曲推荐",
           "情绪分析",
           "歌曲收藏",
-          "随主题切换的粒子动画"
+          "15 种随主题切换的粒子动画",
+          "8 套浅色系视觉配色",
+          "Web Audio 程序化氛围配乐"
         ],
         "author": { "@type": "Person", "name": "刘紫怡" }
       },
@@ -81,7 +84,7 @@
             "name": "推荐的歌曲会直接播放吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不会。出于版权考虑，页面只展示歌名、歌手、风格、推荐理由和适合场景，并提供前往正规音乐平台搜索的提示，不播放完整音频。"
+              "text": "不会。出于版权考虑，页面只展示歌名、歌手、语种、风格、推荐理由和适合场景，并提供前往正规音乐平台搜索的提示，不播放完整音频。页面顶部另有一个可选的「氛围配乐」开关，它是用 Web Audio 实时合成的轻柔原创旋律，不属于任何版权歌曲，需点击后才会播放。"
             }
           },
           {
@@ -141,6 +144,21 @@
       <a href="#favorites" data-page-node-id="navFavorites">我的收藏</a>
     </nav>
 
+    <!-- 氛围配乐控件：Web Audio 程序化生成轻柔旋律，无版权风险，需用户点击开启 -->
+    <div id="musicBar" class="music-bar" aria-label="氛围配乐控制">
+      <button id="musicToggle" class="music-toggle" type="button" aria-pressed="false" aria-label="开启氛围配乐" title="开启 / 暂停氛围配乐">
+        <span class="music-icon" aria-hidden="true">♪</span>
+      </button>
+      <div class="music-meta">
+        <span id="musicTitle" class="music-title">氛围配乐 · 待开启</span>
+        <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <label class="music-volume" aria-label="配乐音量">
+        <span aria-hidden="true">♪</span>
+        <input id="musicVolume" type="range" min="0" max="100" value="45" />
+      </label>
+    </div>
+
     <button id="favoriteBtn" class="fav-trigger" type="button" aria-haspopup="dialog" data-page-node-id="eIoQckvCzjS5z2LqIJyMbr">
       我的收藏
       <span id="favoriteCount" class="fav-count" data-page-node-id="JzgBg3kpFnLHqYzo9lcsBE">0</span>
@@ -179,6 +197,12 @@
               <button type="button" class="scene-btn" data-scene="star">星光</button>
               <button type="button" class="scene-btn" data-scene="firefly">流萤</button>
               <button type="button" class="scene-btn" data-scene="note">音符</button>
+              <button type="button" class="scene-btn" data-scene="heart">爱心</button>
+              <button type="button" class="scene-btn" data-scene="leaf">落叶</button>
+              <button type="button" class="scene-btn" data-scene="cloud">云朵</button>
+              <button type="button" class="scene-btn" data-scene="confetti">彩带</button>
+              <button type="button" class="scene-btn" data-scene="meteor">流星</button>
+              <button type="button" class="scene-btn" data-scene="butterfly">蝴蝶</button>
             </div>
           </div>
 
@@ -186,8 +210,13 @@
             <span class="scene-label">视觉配色：<b id="paletteName">樱湖</b></span>
             <div class="palette-buttons" role="group" aria-label="选择视觉配色">
               <button type="button" class="palette-btn is-active" data-palette="sakura"><i class="palette-dot dot-sakura"></i>樱湖</button>
-              <button type="button" class="palette-btn" data-palette="lake"><i class="palette-dot dot-lake"></i>湖光</button>
-              <button type="button" class="palette-btn" data-palette="mist"><i class="palette-dot dot-mist"></i>晨雾</button>
+              <button type="button" class="palette-btn" data-palette="mint"><i class="palette-dot dot-mint"></i>薄荷</button>
+              <button type="button" class="palette-btn" data-palette="peach"><i class="palette-dot dot-peach"></i>蜜桃</button>
+              <button type="button" class="palette-btn" data-palette="taro"><i class="palette-dot dot-taro"></i>香芋</button>
+              <button type="button" class="palette-btn" data-palette="sky"><i class="palette-dot dot-sky"></i>天云</button>
+              <button type="button" class="palette-btn" data-palette="lemon"><i class="palette-dot dot-lemon"></i>柠檬</button>
+              <button type="button" class="palette-btn" data-palette="lavender"><i class="palette-dot dot-lavender"></i>薰衣草</button>
+              <button type="button" class="palette-btn" data-palette="cocoa"><i class="palette-dot dot-cocoa"></i>奶咖</button>
             </div>
           </div>
         </div>
@@ -290,19 +319,43 @@
                 <button type="button" class="chip chip-color" data-group="color" data-value="浅蓝" data-page-node-id="ckTCAYtRC1tpUmNSXKc9Ns"><i class="swatch swatch-blue" data-page-node-id="DIfTwUcqMCHRMVFyTvUveE"></i>浅蓝</button>
                 <button type="button" class="chip chip-color" data-group="color" data-value="浅粉" data-page-node-id="42z5CwrwsupTYgWs3trnSo"><i class="swatch swatch-pink" data-page-node-id="FBmTJJTJwagrAyhcfamCa1"></i>浅粉</button>
                 <button type="button" class="chip chip-color" data-group="color" data-value="紫色" data-page-node-id="9qNxFEFf5TFJyInEsOnmpp"><i class="swatch swatch-purple" data-page-node-id="eqKBbXmoSxuTUAKsT2yjTz"></i>紫色</button>
+                <button type="button" class="chip chip-color" data-group="color" data-value="薄荷绿"><i class="swatch swatch-mint"></i>薄荷绿</button>
+                <button type="button" class="chip chip-color" data-group="color" data-value="奶油杏"><i class="swatch swatch-peach"></i>奶油杏</button>
+                <button type="button" class="chip chip-color" data-group="color" data-value="柠檬黄"><i class="swatch swatch-lemon"></i>柠檬黄</button>
               </div>
             </div>
 
             <div class="field" data-field="style" data-page-node-id="o7d9J0yPYopmBjHiw5ZH5s">
               <div class="field-head" data-page-node-id="eGIRGTFm3i5S6PCySWNKK1">
                 <span class="field-label" data-page-node-id="ZbUETICROoETFU9NWFnieH">音乐风格</span>
-                <small data-page-node-id="raDeltEfeuX4894GbtS30A">单选</small>
+                <small data-page-node-id="raDeltEfeuX4894GbtS30A">单选 · 10+ 主流曲风</small>
               </div>
               <div class="chip-row" role="group" aria-label="音乐风格选项" data-page-node-id="dACsOX9UTSiuIuUYB0l3HY">
                 <button type="button" class="chip" data-group="style" data-value="流行" data-page-node-id="JRhN6ucWBaAO5KlY4vBA4i">流行</button>
                 <button type="button" class="chip" data-group="style" data-value="民谣" data-page-node-id="qVJ7svFP5BV8s6n6DWxyGU">民谣</button>
                 <button type="button" class="chip" data-group="style" data-value="轻音乐" data-page-node-id="pqUzGN7dJsF62cryWCGW0s">轻音乐</button>
                 <button type="button" class="chip" data-group="style" data-value="R&B" data-page-node-id="R7hDv7v2RcwE63oPBHOdGV">R&B</button>
+                <button type="button" class="chip" data-group="style" data-value="摇滚">摇滚</button>
+                <button type="button" class="chip" data-group="style" data-value="爵士">爵士</button>
+                <button type="button" class="chip" data-group="style" data-value="电子">电子</button>
+                <button type="button" class="chip" data-group="style" data-value="古典">古典</button>
+                <button type="button" class="chip" data-group="style" data-value="说唱">说唱</button>
+                <button type="button" class="chip" data-group="style" data-value="国风">国风</button>
+                <button type="button" class="chip" data-group="style" data-value="City Pop">City Pop</button>
+                <button type="button" class="chip" data-group="style" data-value="蓝调">蓝调</button>
+              </div>
+            </div>
+
+            <div class="field" data-field="lang" data-page-node-id="fieldLang">
+              <div class="field-head">
+                <span class="field-label">歌曲语种</span>
+                <small>单选 · 不限则全球混搭</small>
+              </div>
+              <div class="chip-row" role="group" aria-label="歌曲语种选项">
+                <button type="button" class="chip" data-group="lang" data-value="中文">中文</button>
+                <button type="button" class="chip" data-group="lang" data-value="英文">英文</button>
+                <button type="button" class="chip" data-group="lang" data-value="韩文">韩文</button>
+                <button type="button" class="chip" data-group="lang" data-value="日文">日文</button>
               </div>
             </div>
 
@@ -433,7 +486,7 @@
       </details>
       <details>
         <summary>推荐的歌曲会直接播放吗？</summary>
-        <p>不会。出于版权考虑，页面只展示歌名、歌手、风格、推荐理由和适合场景，并提供前往正规音乐平台搜索的提示，不播放完整音频。</p>
+        <p>不会。出于版权考虑，页面只展示歌名、歌手、语种、风格、推荐理由和适合场景，并提供前往正规音乐平台搜索的提示，不播放完整音频。页面顶部另有一个可选的「氛围配乐」开关，它是用 Web Audio 实时合成的轻柔原创旋律，不属于任何版权歌曲，需点击后才会播放，并会随配色切换调式。</p>
       </details>
       <details>
         <summary>未接入真实 AI 时推荐是如何生成的？</summary>
